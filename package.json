@@ -1,16 +1,63 @@
 {
   "name": "infocore-wrapper",
   "version": "1.0.0",
-  "description": "",
+  "description": "Cliente desktop para o sistema InfoCore (system.infocoretech.com.br)",
   "license": "ISC",
-  "author": "",
+  "author": "InfoCore <contato@infocoretech.com.br>",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dist": "electron-builder --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:win": "electron-builder --win --publish never"
   },
-  "dependencies": {
-    "electron": "^41.2.0"
+  "devDependencies": {
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.infocoretech.system",
+    "productName": "InfoCore System",
+    "copyright": "Copyright © InfoCore",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.js",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "category": "Utility",
+      "maintainer": "InfoCore <contato@infocoretech.com.br>",
+      "synopsis": "Acesso ao sistema InfoCore em tela cheia"
+    },
+    "deb": {
+      "depends": []
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    }
   }
 }
